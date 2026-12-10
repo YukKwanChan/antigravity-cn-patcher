@@ -1,0 +1,13 @@
+# ---- 构建产物（由 build.py 生成，不入库）----
+dist/
+build/
+_smoke_tmp/
+__pycache__/
+*.pyc
+
+# ---- 发布产物（二进制走 GitHub Releases，不入库）----
+release/
+
+# ---- 自测临时目录与自动生成的报告 ----
+selftest/_selftest_tmp_*/
+selftest/REPORT.txt

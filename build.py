@@ -186,12 +186,15 @@ def check_payload():
 
 
 # 主进程 shim 基准。它必须 require('electron')，所以不能套用 payload 的「禁止 require(」检查。
-SHIM_MIN_BYTES = 6000
+SHIM_MIN_BYTES = 200000
 SHIM_REQUIRED_MARKERS = (
     "require('electron')",
     "Menu.buildFromTemplate",
     "showMessageBox",
     "Confirm Quit",
+    "var CATALOG",
+    "Mark Unread",
+    "Fork in Current Workspace",
 )
 
 

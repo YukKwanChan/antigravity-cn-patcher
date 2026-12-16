@@ -476,6 +476,29 @@ def test_main_shim_units(res, tmp_root):
     res.check("shim：正文不以标记开头", core.MAIN_START_MARKER not in body)
     res.check("shim：正文含 electron require", "require('electron')" in body)
 
+    # 原生菜单词典：v2 起内嵌官方 zh-CN 目录映射（右键菜单 / 对话框文案）。
+    try:
+        cstart = shim_text.index("var CATALOG = ") + len("var CATALOG = ")
+        cend = shim_text.index(";\n", cstart)
+        catalog = json.loads(shim_text[cstart:cend])
+    except Exception as exc:
+        catalog = {}
+        res.check("shim：能解析内嵌 CATALOG 菜单词典", False, str(exc)[:120])
+    res.check("shim：内嵌 CATALOG 菜单词典", len(catalog) >= 3000, "%d 条" % len(catalog))
+    res.check("shim：CATALOG 条目数与 core.MAIN_SHIM_DICT_KEYS 一致（%d）" % core.MAIN_SHIM_DICT_KEYS,
+              len(catalog) == core.MAIN_SHIM_DICT_KEYS, "实测 %d 条" % len(catalog))
+    want_menu = {
+        "Rename": "重命名", "Unpin": "取消置顶", "Mark Unread": "标记为未读", "Copy": "复制",
+        "Fork": "派生", "Split": "分屏", "Archive": "归档", "Delete": "删除",
+        "Conversation Link": "对话链接", "Split Right": "向右分屏", "Split Down": "向下分屏",
+        "Fork in Current Workspace": "在当前工作区中派生", "New Group": "新建分组",
+        "View Debug": "查看调试信息", "Pin This Conversation": "置顶此对话",
+    }
+    bad_menu = {k: catalog.get(k) for k, v in want_menu.items() if catalog.get(k) != v}
+    res.check("shim：CATALOG 覆盖对话列表右键菜单与子菜单文案", not bad_menu, str(bad_menu)[:200])
+    res.check("shim：tr() 在 EXACT 之后查 CATALOG（含 trim 回退）",
+              "hasOwnProperty.call(CATALOG, v)" in body and "hasOwnProperty.call(CATALOG, t)" in body)
+
     base_text = SAMPLE_MAIN.decode("utf-8")
     # 新格式：追加 -> 幂等 -> 剥离回原样
     one, removed1 = core.build_main_shimmed_text(base_text, shim_text)

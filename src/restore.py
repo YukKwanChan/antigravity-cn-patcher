@@ -62,6 +62,7 @@ def print_version():
         print("  shim 字节数 : %d" % shim_bytes)
         print("  shim 字符数 : %d" % len(shim_text))
         print("  shim 版本   : %s" % core.MAIN_SHIM_TAG)
+        print("  shim 词典   : %d 条（原生菜单 / 对话框）" % core.MAIN_SHIM_DICT_KEYS)
     except Exception as exc:
         print("  x 无法加载主进程 shim：%s" % exc)
         return core.EXIT_FAIL

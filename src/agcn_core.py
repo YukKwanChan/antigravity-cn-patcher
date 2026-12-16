@@ -21,8 +21,8 @@ import tempfile
 import time
 
 APP_DISPLAY_NAME = "Antigravity"
-PATCHER_VERSION = "1.4.0"
-PATCHER_BUILD = "2026-12-09"
+PATCHER_VERSION = "1.5.0"
+PATCHER_BUILD = "2026-12-16"
 # 内置汉化脚本（payload\inject.js）的版本标识与主翻译表条目数，仅用于 --version 展示与自检提示。
 PAYLOAD_TAG = "v16"
 PAYLOAD_DICT_KEYS = 3596
@@ -52,7 +52,9 @@ MAIN_SHIM_RE = re.compile(
 # 旧格式（v1.3.0 及以前的手工部署）直接把 shim 正文追加到 main.js 末尾，没有 MAIN 标记。
 # 这段注释头是旧格式唯一的可信锚点，用于把"无标记尾部"安全迁移成带标记的新格式。
 MAIN_LEGACY_HEAD = "/* === Antigravity 主进程原生 UI 汉化"
-MAIN_SHIM_TAG = "v1"
+MAIN_SHIM_TAG = "v2"
+# v2 起 shim 内嵌官方 zh-CN 菜单词典（CATALOG）的条目数，用于 --version 展示与自检。
+MAIN_SHIM_DICT_KEYS = 3879
 
 ORIG_SUFFIX = ".agcn.orig"
 BACKUP_SUFFIX = ".agcn.bak"

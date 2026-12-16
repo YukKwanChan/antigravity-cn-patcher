@@ -1,6 +1,6 @@
 # Antigravity 简体中文汉化补丁工具（Antigravity CN Patcher）
 
-版本：**1.4.0**（2026-12-09）　内置汉化脚本：**v16**（主翻译表 3596 键）　主进程汉化：**v1**
+版本：**1.5.0**（2026-12-16）　内置汉化脚本：**v16**（主翻译表 3596 键）　主进程汉化：**v2**
 
 一个面向 Antigravity（Electron 桌面应用）的**可分发的简体中文汉化补丁**，用 Python 编写、
 PyInstaller 打包成免安装 exe。
@@ -9,7 +9,7 @@ PyInstaller 打包成免安装 exe。
 * `Restore.exe` —— 还原到原始英文界面
 
 两段汉化脚本（Web 界面 `payload\inject.js`，781,615 字节 / 643,172 字符；主进程原生 UI
-`payload\main_shim.js`，8,121 字节 / 7,063 字符）都已用 `--add-data` 内嵌进 exe，
+`payload\main_shim.js`，240,518 字节 / 173,633 字符）都已用 `--add-data` 内嵌进 exe，
 **用户机器上不需要安装 Python，也不需要额外的 JS 文件**。
 
 本版本提供**两种发布形态**，功能完全相同，按你的环境选一种即可：
@@ -270,7 +270,7 @@ PyInstaller 打包的 exe 被少数杀软误报是常见现象。可以：把它
 **Q9. 为什么注入后 preload.js 变成 800 多 KB？**
 
 Web 界面注入块本身约 750 KB（643,172 字符）。这是自包含脚本，换来的是运行时无需联网、无需额外文件、
-且不依赖任何 npm 模块。main.js 只多约 7 KB（主进程 shim 8,121 字节）。
+且不依赖任何 npm 模块。main.js 只多约 235 KB（主进程 shim 240,518 字节，其中内嵌约 3,879 条 zh-CN 菜单词条）。
 
 **Q10. 没有安装 Node.js 会怎样？**
 
@@ -382,13 +382,16 @@ onedir / onefile 两种 exe 端到端），并重写 `selftest\REPORT.txt`（逐
 Web 界面的 DOM 注入管不到 Electron 主进程弹出的**原生对话框**（退出确认、打开/保存目录、
 更新提示、SSH/WSL 报错）与**原生菜单**，所以从工具 v1.4.0 起额外注入一段主进程 shim：
 
-* 当前版本：**v1**，8,121 字节 / 7,063 字符；
+* 当前版本：**v2**，240,518 字节 / 173,633 字符；
 * 做法是运行时 monkey-patch（不修改任何源码字符串）：包住 `electron.dialog` 的
   `showMessageBox(showMessageBoxSync)` / `showOpenDialog(showOpenDialogSync)` / `showSaveDialog(showSaveDialogSync)` /
   `showErrorBox`，翻译 `title` / `message` / `detail` / `buttons`；
   包住 `electron.Menu.buildFromTemplate`，递归翻译菜单项的 `label` / `submenu`（应用菜单与右键菜单共用同一入口）；
 * 全部包装都在 `try/catch` 里，并用 `__agcn` 标记位防重复包裹；翻译失败只影响文案，不影响应用启动与功能；
 * 5 条正则处理带参数的动态文案（如 Open <路径>、N agents running、WSL/SSH 报错模板）。
+* v2 起内嵌官方 zh-CN i18n 目录的菜单 / 对话框映射（`CATALOG`，3,879 条无占位符词条），
+  并按渲染层注入词典统一“置顶 / 派生 / 分屏”等术语、补齐官方未译的菜单项——修复对话列表
+  右键菜单（Rename / Unpin / Mark Unread / Copy / Fork / Split / Archive / Delete 及子菜单）仍为英文的问题。
 
 ---
 

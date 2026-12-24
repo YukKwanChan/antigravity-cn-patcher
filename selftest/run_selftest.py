@@ -656,7 +656,10 @@ def test_atomic_write_fallback(res, sample, tmp_root):
 def test_payload_meta(res):
     """payload 自身的元信息一致性：版本标签 / 主翻译表键数 / 与 build.py 的基准是否吻合。"""
     text, path, nbytes = core.load_payload_text()
-    res.check("payload 元信息：版本标签为 %s" % core.PAYLOAD_TAG, core.PAYLOAD_TAG == "v17", core.PAYLOAD_TAG)
+    table = json.loads(text.split("new Map(Object.entries(", 1)[1].split("}));", 1)[0] + "}")
+    res.check("Gemini Neon 悬浮提示已汉化",
+              table.get("For most deep reasoning and complex problems") == "适合大多数深度推理任务和复杂问题")
+    res.check("payload 元信息：版本标签为 %s" % core.PAYLOAD_TAG, core.PAYLOAD_TAG == "v18", core.PAYLOAD_TAG)
     res.check("payload 元信息：文件大小与 core 记录一致（%d 字节）" % PAYLOAD_BYTES,
               nbytes == PAYLOAD_BYTES, "%d 字节" % nbytes)
     try:

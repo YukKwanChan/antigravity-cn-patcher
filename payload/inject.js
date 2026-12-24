@@ -3577,7 +3577,8 @@
     "Message queued.": "消息已排队.",
     "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；敏感操作前询问.",
     "For your hardest, long-horizon tasks": "适合复杂且耗时较长的任务",
-    "For speed and efficiency in execution tasks": "用于执行任务的快速与高效",
+    "For most deep reasoning and complex problems": "适合大多数深度推理任务和复杂问题",
+    "For speed and efficiency in execution tasks": "适合需要快速、高效执行的任务",
     "Sign in": "登录",
     "Workspaces": "工作区",
     "Credentials": "凭据",
@@ -6233,7 +6234,11 @@ function translateShortcutAction(action) {
         if (match) return "选择项目，当前: " + match[1];
 
         match = normalized.match(/^Select model,\s*current:\s*(.+)$/i);
-        if (match) return "当前模型：" + modelEffortLabel(match[1]);
+        if (match) {
+            const parts = match[1].match(/^(.+?)\.\s+(Applies to (?:\/btw and )?messages sent after this turn)\.?$/i);
+            if (parts) return "当前模型：" + modelEffortLabel(parts[1]) + "。" + lowerMap.get(parts[2].toLowerCase());
+            return "当前模型：" + modelEffortLabel(match[1]);
+        }
 
         match = normalized.match(/^Agent permissions preset selector,\s*current:\s*(.+)$/i);
         if (match) return "当前智能体权限预设：" + (map.get(match[1]) || match[1]);
@@ -6263,7 +6268,7 @@ function translateShortcutAction(action) {
         if (match) return "消息已排队. 队列中有 " + match[1] + " 条消息.";
 
         match = normalized.match(/^Agent permissions preset: ([^,]{1,60}), Permissions? cannot be changed while the agent is running\.?$/i);
-        if (match) return "智能体权限预设: " + match[1] + "，智能体运行期间无法更改权限";
+        if (match) return "智能体权限预设：" + (map.get(match[1]) || match[1]) + "，智能体运行期间无法更改权限";
 
         match = normalized.match(/^Agent permissions preset: ([^,]{1,60}), ([\s\S]{1,160})$/i);
         if (match) {

@@ -21,7 +21,7 @@ import tempfile
 import time
 
 APP_DISPLAY_NAME = "Antigravity"
-PATCHER_VERSION = "1.5.2"
+PATCHER_VERSION = "1.6"
 PATCHER_BUILD = "2026-12-24"
 # 内置汉化脚本（payload\inject.js）的版本标识与主翻译表条目数，仅用于 --version 展示与自检提示。
 PAYLOAD_TAG = "v17"

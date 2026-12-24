@@ -659,6 +659,9 @@ def test_payload_meta(res):
     table = json.loads(text.split("new Map(Object.entries(", 1)[1].split("}));", 1)[0] + "}")
     res.check("Gemini Neon 悬浮提示已汉化",
               table.get("For most deep reasoning and complex problems") == "适合大多数深度推理任务和复杂问题")
+    res.check("编排器悬浮提示已汉化",
+              table.get("Offloads routine steps to a faster executor. Same quality, fewer tokens used.") ==
+              "将常规步骤交给更快的执行模型，在保持相同质量的同时减少 Token 用量。")
     res.check("payload 元信息：版本标签为 %s" % core.PAYLOAD_TAG, core.PAYLOAD_TAG == "v18", core.PAYLOAD_TAG)
     res.check("payload 元信息：文件大小与 core 记录一致（%d 字节）" % PAYLOAD_BYTES,
               nbytes == PAYLOAD_BYTES, "%d 字节" % nbytes)

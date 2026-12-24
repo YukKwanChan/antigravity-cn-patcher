@@ -3578,6 +3578,7 @@
     "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；敏感操作前询问.",
     "For your hardest, long-horizon tasks": "适合复杂且耗时较长的任务",
     "For most deep reasoning and complex problems": "适合大多数深度推理任务和复杂问题",
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤交给更快的执行模型，在保持相同质量的同时减少 Token 用量。",
     "For speed and efficiency in execution tasks": "适合需要快速、高效执行的任务",
     "Sign in": "登录",
     "Workspaces": "工作区",

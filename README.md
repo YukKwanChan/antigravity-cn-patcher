@@ -1,6 +1,6 @@
 # Antigravity 简体中文汉化补丁工具（Antigravity CN Patcher）
 
-版本：**1.5.0**（2026-12-16）　内置汉化脚本：**v16**（主翻译表 3596 键）　主进程汉化：**v2**
+版本：**1.5.2**（2026-12-24）　内置汉化脚本：**v17**（主翻译表 3677 键）　主进程汉化：**v2**
 
 一个面向 Antigravity（Electron 桌面应用）的**可分发的简体中文汉化补丁**，用 Python 编写、
 PyInstaller 打包成免安装 exe。
@@ -8,7 +8,7 @@ PyInstaller 打包成免安装 exe。
 * `Antigravity-Patcher.exe` —— 安装 / 更新汉化
 * `Restore.exe` —— 还原到原始英文界面
 
-两段汉化脚本（Web 界面 `payload\inject.js`，781,615 字节 / 643,172 字符；主进程原生 UI
+两段汉化脚本（Web 界面 `payload\inject.js`，803,304 字节 / 659,950 字符；主进程原生 UI
 `payload\main_shim.js`，240,518 字节 / 173,633 字符）都已用 `--add-data` 内嵌进 exe，
 **用户机器上不需要安装 Python，也不需要额外的 JS 文件**。
 
@@ -103,9 +103,9 @@ PyInstaller 打包成免安装 exe。
 ## 四、它是怎么汉化的
 
 1. **必要时先解包 asar**
-   如果只有 `resources\app.asar` 而没有 `resources\app\` 目录，程序会用**纯 Python 实现的 asar 解包器**
+   只要存在 `resources\app.asar`，程序会用**纯 Python 实现的 asar 解包器**
    把整个 asar 解到 `resources\app`（若存在 `resources\app.asar.unpacked` 则一并合并覆盖），
-   成功后把 `app.asar` 改名为 `app.asar.disabled`（这与 Antigravity 上游自身的做法一致）。
+   成功后把 `app.asar` 改名为 `app.asar.disabled`。已有同名备份时新备份附加唯一后缀。旧 app 目录保留为 `app.previous-*`。
    解包全程在临时目录完成，校验通过才替换，任一步失败都会清理并回滚，不会留下半成品。
 
 2. **备份原始文件**
@@ -269,7 +269,7 @@ PyInstaller 打包的 exe 被少数杀软误报是常见现象。可以：把它
 
 **Q9. 为什么注入后 preload.js 变成 800 多 KB？**
 
-Web 界面注入块本身约 750 KB（643,172 字符）。这是自包含脚本，换来的是运行时无需联网、无需额外文件、
+Web 界面注入块本身约 750 KB（659,950 字符）。这是自包含脚本，换来的是运行时无需联网、无需额外文件、
 且不依赖任何 npm 模块。main.js 只多约 235 KB（主进程 shim 240,518 字节，其中内嵌约 3,879 条 zh-CN 菜单词条）。
 
 **Q10. 没有安装 Node.js 会怎样？**
@@ -363,7 +363,7 @@ onedir / onefile 两种 exe 端到端），并重写 `selftest\REPORT.txt`（逐
 
 ## 十一、内置汉化脚本版本（payload）
 
-当前内置：**v16**，781,615 字节 / 643,172 字符，主翻译表 **3596 键**。
+当前内置：**v17**，803,304 字节 / 659,950 字符，主翻译表 **3677 键**。
 
 版本演进：
 
@@ -372,6 +372,7 @@ onedir / onefile 两种 exe 端到端），并重写 `selftest\REPORT.txt`（逐
 | v11 | 763,915 | — | 修正 thought-header 相邻兄弟守卫误伤 step-plan-chip（“4/5 steps”徽标） |
 | v12 | 768,345 | 3496 键 | 在 v11 基础上扩充词条与动态规则（`__MP_DYNAMIC_RULES__`），实机验证 60/60 通过 |
 | v13 | 777,003 | 3566 键 | 新增 70 条真 UI 文案（订阅/语音转录/组织策略/失败提示等）；修复 `aria-label` 路径漏译 Thinking/Thought 思考头；新增 `X. Please try again.` → `X. 请重试.` 通用兜底规则。实机验证 100/100 通过 |
+| **v17** | 803,304 | 3677 键 | 适配 2.43.1，补充设置、插件市场、模型菜单、设备状态和上下文用量。修正用量、剩余空间和模型上新标签。 |
 | **v16** | 781,615 | 3596 键 | **修复根因级 bug**：`blockedCacheVersion` 初值为 1 时软屏蔽缓存值 `-1` 与硬屏蔽哨兵撞车，导致 `user-input-step` 及其所有后代的文本与 aria 全部不译（`Expand message` / `Copy` / `Undo to this point` / `N hours ago` 等）。初值改 2。另修：`Worked for 2m · 1 update` 的 `· N update(s)` 后缀、`Agent permissions preset: X, Y` 通用形态、NAV 面包屑 aria、`Zoom` 菜单项、软屏蔽区属性链与相对时间、`You said`/`Agent said` 等 30 条新词条。实机三路由复扫：`/` 与 `/automations` 零真缺口，设置 11 tab 仅剩快捷键名/字体/模型名/邮箱等不译项 |
 
 `python build.py` 与 `Antigravity-Patcher.exe --version` 都会报告 payload 的字节数、字符数、

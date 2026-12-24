@@ -21,11 +21,11 @@ import tempfile
 import time
 
 APP_DISPLAY_NAME = "Antigravity"
-PATCHER_VERSION = "1.5.0"
-PATCHER_BUILD = "2026-12-16"
+PATCHER_VERSION = "1.5.2"
+PATCHER_BUILD = "2026-12-24"
 # 内置汉化脚本（payload\inject.js）的版本标识与主翻译表条目数，仅用于 --version 展示与自检提示。
-PAYLOAD_TAG = "v16"
-PAYLOAD_DICT_KEYS = 3596
+PAYLOAD_TAG = "v17"
+PAYLOAD_DICT_KEYS = 3677
 
 START_MARKER = "__ANTIGRAVITY_CHINESE_LOCALIZATION_START__"
 END_MARKER = "__ANTIGRAVITY_CHINESE_LOCALIZATION_END__"
@@ -1309,18 +1309,14 @@ def extract_asar_or_die(app_dir, logger):
     """
     asar = app_asar_path(app_dir)
     dest = os.path.join(resources_of(app_dir), "app")
-    staging = dest + ".__agcn_extract"
-    old_dir = dest + ".__agcn_old"
     unpacked = unpacked_dir_path(app_dir)
-
     if not os.path.isfile(asar):
         raise AsarError("找不到 app.asar：%s" % asar)
 
     logger.step("开始解包 app.asar -> %s" % dest)
-    for leftover in (staging, old_dir):
-        if os.path.isdir(leftover):
-            logger.warn("清理上次残留目录：%s" % leftover)
-            shutil.rmtree(leftover, ignore_errors=True)
+    staging = tempfile.mkdtemp(prefix="app.__agcn_extract_", dir=resources_of(app_dir))
+    suffix = ".previous-" + os.path.basename(staging).removeprefix("app.__agcn_extract_")
+    old_dir = dest + suffix
 
     try:
         stats = extract_asar(asar, staging, unpacked, logger)
@@ -1329,10 +1325,10 @@ def extract_asar_or_die(app_dir, logger):
         raise AsarError("asar 解包失败，已清理临时目录并回滚：%s" % exc)
 
     staged_preload = os.path.join(staging, "dist", "preload.js")
-    if not os.path.isfile(staged_preload):
+    if not os.path.isfile(staged_preload) or not os.path.isfile(os.path.join(staging, "dist", "main.js")):
         shutil.rmtree(staging, ignore_errors=True)
         raise AsarError(
-            "asar 解包结果缺少 dist\\preload.js，判定解包不可靠，已回滚（未改动安装目录）。"
+            "asar 解包结果缺少 preload.js 或 main.js，判定解包不可靠，已回滚（未改动安装目录）。"
         )
 
     if os.path.isdir(unpacked):
@@ -1343,44 +1339,33 @@ def extract_asar_or_die(app_dir, logger):
             shutil.rmtree(staging, ignore_errors=True)
             raise AsarError("合并 app.asar.unpacked 失败，已回滚：%s" % exc)
 
-    moved_old = False
-    disabled_ok = False
     disabled_asar = disabled_asar_path(app_dir)
+    if os.path.lexists(disabled_asar):
+        disabled_asar += suffix
+    moved_old = installed = False
     try:
         if os.path.isdir(dest):
-            os.replace(dest, old_dir)
+            os.rename(dest, old_dir)
             moved_old = True
-            logger.info("已把旧 app 目录临时改名为：%s" % old_dir)
-        os.replace(staging, dest)
-        logger.info("已把解包结果就位：%s" % dest)
-
-        if os.path.exists(disabled_asar):
-            os.remove(disabled_asar)
-            logger.warn("已删除同名的旧 app.asar.disabled")
-        os.replace(asar, disabled_asar)
-        disabled_ok = True
-        logger.info("已把 app.asar 改名为 app.asar.disabled（禁用原 asar）")
-    except Exception as exc:
-        logger.error("解包结果就位失败，开始回滚：%s" % exc)
-        if moved_old and os.path.isdir(dest) and not os.path.isdir(old_dir):
-            shutil.rmtree(dest, ignore_errors=True)
-        if moved_old and os.path.isdir(old_dir):
-            try:
-                os.replace(old_dir, dest)
-                logger.info("已恢复原 app 目录。")
-            except Exception as exc2:
-                logger.error("恢复原 app 目录失败：%s" % exc2)
-        if disabled_ok:
-            try:
-                os.replace(disabled_asar, asar)
-                logger.info("已把 app.asar.disabled 改回 app.asar。")
-            except Exception as exc3:
-                logger.error("恢复 app.asar 失败：%s" % exc3)
+        os.rename(staging, dest)
+        installed = True
+        # The archive may still be locked by Electron. Commit only after rename.
+        os.rename(asar, disabled_asar)
+    except OSError as exc:
+        try:
+            if installed:
+                os.rename(dest, staging)
+            if moved_old:
+                os.rename(old_dir, dest)
+        except OSError as rollback:
+            raise AsarError("切换失败：%s。回滚失败：%s。请检查 %s 和 %s" %
+                            (exc, rollback, dest, old_dir)) from rollback
         shutil.rmtree(staging, ignore_errors=True)
-        raise AsarError("解包流程失败并已回滚：%s" % exc)
+        raise AsarError("切换失败，已回滚。请完全退出 Antigravity 后重试：%s" % exc) from exc
 
+    logger.info("原包已保留：%s" % disabled_asar)
     if moved_old:
-        shutil.rmtree(old_dir, ignore_errors=True)
+        logger.info("旧目录已保留：%s" % old_dir)
 
     return stats
 

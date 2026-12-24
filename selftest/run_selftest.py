@@ -440,6 +440,28 @@ def test_asar_unpack(res, mode, label, sample, tmp_root):
               (ms, me, mb) == (1, 1, 1), "START=%d END=%d blocks=%d" % (ms, me, mb))
     res.check("%s 解包过程未产生残留临时目录" % label,
               not os.path.exists(os.path.join(resources, "app.__agcn_extract")))
+    # A locked archive used to leave an inactive app directory behind.
+    from pathlib import Path
+    root = Path(resources)
+    archive = Path(asar)
+    disabled = Path(asar + ".disabled")
+    disabled.rename(archive)
+    with archive.open("rb") as lock:
+        if os.name == "nt":
+            rc, _, _ = run_cmd(cmd_for(mode) + ["--app-dir", base, "--yes"])
+            res.check("锁定的 asar 不误报成功，旧目录已恢复",
+                      rc != 0 and archive.exists() and (root / "app/dist/preload.js").exists()
+                      and not list(root.glob("app.__agcn_extract_*")))
+    disabled.write_bytes(b"previous archive")
+    stale = root / "app/dist/preload.js"
+    stale.write_bytes(b"// stale")
+    rc, _, _ = run_cmd(cmd_for(mode) + ["--app-dir", base, "--yes", "--dry-run"])
+    res.check("共存预演不写盘", rc == 0 and archive.exists() and stale.read_bytes() == b"// stale")
+    rc, _, _ = run_cmd(cmd_for(mode) + ["--app-dir", base, "--yes"])
+    res.check("共存时从 asar 重建并保留旧目录和旧包",
+              rc == 0 and not archive.exists() and disabled.read_bytes() == b"previous archive"
+              and any(p.read_bytes() == b"// stale" for p in root.glob("app.previous-*/dist/preload.js"))
+              and (root / "app/dist/preload.js.agcn.orig").read_bytes() == sample)
     shutil.rmtree(base, ignore_errors=True)
 
 
@@ -634,7 +656,7 @@ def test_atomic_write_fallback(res, sample, tmp_root):
 def test_payload_meta(res):
     """payload 自身的元信息一致性：版本标签 / 主翻译表键数 / 与 build.py 的基准是否吻合。"""
     text, path, nbytes = core.load_payload_text()
-    res.check("payload 元信息：版本标签为 %s" % core.PAYLOAD_TAG, core.PAYLOAD_TAG == "v16", core.PAYLOAD_TAG)
+    res.check("payload 元信息：版本标签为 %s" % core.PAYLOAD_TAG, core.PAYLOAD_TAG == "v17", core.PAYLOAD_TAG)
     res.check("payload 元信息：文件大小与 core 记录一致（%d 字节）" % PAYLOAD_BYTES,
               nbytes == PAYLOAD_BYTES, "%d 字节" % nbytes)
     try:

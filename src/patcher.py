@@ -81,6 +81,9 @@ def describe_state(state):
           ("（%d 字节）" % state.get("main_size", 0) if state.get("main_exists") else ""))
     print("  主进程备份  : %s" % ("已存在（%d 字节）" % state.get("main_orig_size", 0)
                                   if state.get("main_orig_exists") else "不存在"))
+    if state["asar_exists"] and state["preload_exists"]:
+        print("  当前状态    : app.asar 优先加载，app 目录内的汉化不会生效")
+        return
     if state["injected"]:
         print("  当前状态    : 已安装汉化（注入块 %d 个，START 标记 %d 个，END 标记 %d 个）"
               % (state["inject_blocks"], state["start_count"], state["end_count"]))
@@ -123,15 +126,18 @@ def do_patch(app_dir, logger, args):
     preload = core.preload_path(app_dir)
     asar = core.app_asar_path(app_dir)
 
-    if not state["preload_exists"]:
+    if state["asar_exists"] or not state["preload_exists"]:
         if state["asar_exists"]:
             print()
-            print("未找到 %s，但发现 resources%sapp.asar。" % (DIST_PRELOAD, _W))
+            print("检测到 app.asar，Antigravity 会优先加载此包。已有 app 目录将改名保留。")
             print("将先用内置 asar 解包器把 app.asar 解包成 app 目录（原 asar 改名 .disabled）。")
             print("注意：解包会写入安装目录，建议先完全退出 Antigravity。")
             if args.dry_run:
                 logger.info("[dry-run] 跳过 asar 解包（本应解包 %s）" % asar)
                 return core.EXIT_OK
+            if core.is_app_running() and os.path.isfile(os.path.join(app_dir, "Antigravity.exe")):
+                print("请完全退出 Antigravity 后再解包。")
+                return core.EXIT_FAIL
             if not ask_yes("是否继续解包？", True, args.yes):
                 print("已取消。")
                 return core.EXIT_FAIL
@@ -143,7 +149,6 @@ def do_patch(app_dir, logger, args):
                 logger.error(str(exc))
                 print()
                 print("x 解包失败：%s" % exc)
-                print("  安装目录未被破坏（已回滚）。可尝试手动用 asar 工具解包后重新运行本程序。")
                 return core.EXIT_FAIL
             state = core.inspect_state(app_dir)
         else:

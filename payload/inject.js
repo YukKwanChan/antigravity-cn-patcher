@@ -233,7 +233,8 @@
     "Loading customizations...": "正在加载自定义项...",
     "Resources": "相关资源",
     "Skill": "技能",
-    "Usage": "使用方法",
+    "Usage": "用量",
+    "Search, read, draft, and send emails in Gmail.": "在 Gmail 中搜索、阅读、起草和发送邮件。",
     "Settings": "设置",
     "Conversation": "对话",
     "Conversations": "对话",
@@ -1680,7 +1681,7 @@
     "Open in Tab": "在标签页中打开",
     "Open Link in External Browser": "在外部浏览器中打开链接",
     "Open Link in New Tab": "在新标签页中打开链接",
-    "Open links in": "打开链接于",
+    "Open links in": "链接打开方式",
     "Open on another device": "在其他设备上打开",
     "Open on phone": "在手机上打开",
     "Open Preferences": "打开偏好设置",
@@ -2843,7 +2844,7 @@
     "agent settings,": "智能体设置，",
     "and permissions.": "与权限.",
     "Configure link opening and built-in browser preferences.": "配置链接打开方式与内置浏览器偏好设置.",
-    "Open Links In": "打开链接于",
+    "Open Links In": "链接打开方式",
     "Configure the browser subagent. It requires Google Chrome to be installed. The browser subagent can be invoked by typing /browser in the conversation input box.": "配置浏览器子智能体. 它需要安装 Google Chrome. 您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体.",
     "It requires Google Chrome to be installed.": "它需要安装 Google Chrome.",
     "The browser subagent can be invoked by typing /browser in the conversation input box.": "您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体.",
@@ -3575,7 +3576,7 @@
     "Sends after background work finishes": "后台工作完成后发送",
     "Message queued.": "消息已排队.",
     "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；敏感操作前询问.",
-    "For your hardest, long-horizon tasks": "用于最困难、长时间跨度的任务",
+    "For your hardest, long-horizon tasks": "适合复杂且耗时较长的任务",
     "For speed and efficiency in execution tasks": "用于执行任务的快速与高效",
     "Sign in": "登录",
     "Workspaces": "工作区",
@@ -3596,7 +3597,87 @@
     "Enabling...": "正在启用...",
     "Removing...": "正在移除...",
     "Searching": "正在搜索",
-    "Loading...": "正在加载..."
+    "Loading...": "正在加载...",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "设置界面布局、聊天输入方式、应用行为和工作区默认选项。",
+    "Configure model selection, orchestrator routing, and API keys.": "选择模型，设置编排器的任务分配方式和 API 密钥。",
+    "Manage your plan, model quota, and credits.": "管理套餐、模型配额和积分。",
+    "Control what the agent can access and run without asking for approval.": "指定智能体无需批准即可访问的资源和执行的操作。",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "为本地和远程环境配置远程控制、网络密钥、环境变量和运行时选项。",
+    "Configure voice mode and speech dictation preferences.": "设置语音模式和语音听写偏好。",
+    "Its projects appear when it reconnects.": "设备重新连接后会显示其项目。",
+    "Refresh plan and quota": "刷新套餐和配额",
+    "The precursor to Helium for speed and efficiency": "Helium 的上一代模型，注重速度和效率",
+    "Extra High": "极高",
+    "Context Window": "上下文窗口",
+    "Plugins views": "插件视图",
+    "Search plugins...": "搜索插件…",
+    "Search plugins…": "搜索插件…",
+    "Added plugins sync with Antigravity remote.": "已添加的插件会同步到 Antigravity 远程环境。",
+    "Create plugin": "创建插件",
+    "Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here:": "Google 无法控制第三方开发工具的可用性或功能。连接到此 Antigravity 实例的第三方开发工具中的数据可能会与 Google 共享。Google 会按照《Google 隐私政策》保护这些数据。请参阅以下链接。",
+    "Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Embeddings and File Search RAG, Genie 4 interactive worlds, and Gemini API CLI, including text, image, video, speech, and music generation, managed agents, and real-time multimodal streaming.": "使用 Gemini Interactions API、Decisions API、Live API、嵌入模型、文件搜索增强检索、Genie 4 交互世界和 Gemini API CLI 构建应用及 Shell 工作流。支持生成文本、图片、视频、语音和音乐，以及托管智能体和实时多模态流式处理。",
+    "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.": "通过 Canva MCP 服务器创建、编辑和审阅设计，调整尺寸并检查品牌规范。",
+    "Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.": "将 Figma 设计转为生产代码，通过 Code Connect 映射组件，并在 Antigravity 中创建或编辑 Figma 文件。",
+    "Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos with supported HDR settings, reuse Elements, and track tasks.": "用 Kling Image 4.0 创建和编辑图片，用 Kling 4.0 和 Flash 生成视频，支持 HDR 设置、元素复用和任务跟踪。",
+    "Give your AI agent 600,000+ real app screens, and the skills to use them. Includes the Mobbin MCP and a skill that redesigns your screen from patterns real apps ship, in your own design system, with the references behind every change.": "让智能体参考超过 60 万张真实应用界面。内含 Mobbin MCP 和界面设计技能，可沿用你的设计系统，参考已上线应用重新设计界面，并注明每处改动的参考来源。",
+    "Connect your agent to invideo's AI-native video editor. It trims, grades and mixes on a real timeline while you watch every change land.": "将智能体连接到 invideo 的 AI 视频编辑器，在时间轴上实时查看剪辑、调色与混音效果。",
+    "Robotics & Hardware Engineering": "机器人与硬件工程",
+    "Robot simulation, planning and control, human-robot interaction, and hardware engineering.": "机器人仿真、规划与控制、人机交互和硬件工程。",
+    "Robotics Overview": "机器人技术概览",
+    "Overview and routing guide for the Antigravity Robotics plugin suite and companion CAD and Simulation plugin, plus a skill for packaging and sharing robotics demos.": "介绍 Antigravity 机器人插件套件及配套的 CAD 与仿真插件，帮助选择工具，并提供机器人演示打包与分享技能。",
+    "CAD and Simulation": "CAD 与仿真",
+    "Build 3D CAD models, PCBs & physics sims with a live 3D viewer — parametric parts, 2D DXF/DWG, schematics, FEA/CFD/SPICE, 3D printing & renders. Runs free local open-source tools or connects to licensed workstation & cloud CAD/ECAD/CAE/BIM.": "通过实时三维视图构建 CAD 模型、电路板和物理仿真。支持参数化零件、二维 DXF/DWG、原理图、FEA/CFD/SPICE、3D 打印和渲染。可使用本地免费开源工具，或连接已授权的工作站和云端 CAD/ECAD/CAE/BIM 软件。",
+    "Robotics Planning & Control": "机器人规划与控制",
+    "Bring up, calibrate, perceive, plan, and control real and simulated robots: 3D localization, IK, collision-free motion planning, visual servoing, pick-and-place, live REPL, and safety rules.": "启动和校准实体或仿真机器人，进行感知、规划和控制。支持三维定位、逆运动学、无碰撞运动规划、视觉伺服、抓取放置、实时交互式控制台及安全规则。",
+    "Robotics Simulation (MuJoCo)": "机器人仿真（MuJoCo）",
+    "Build and inspect live MuJoCo Studio simulations, author and audit 3D assets in Blender, run system identification, train GPU RL policies, and stress-test sim-to-real controllers.": "创建并检查 MuJoCo Studio 实时仿真，在 Blender 中制作和审核三维资源，进行系统辨识，用 GPU 训练强化学习策略，并对从仿真迁移到实体的控制器进行压力测试。",
+    "Human-Robot Interaction": "人机交互",
+    "Human-robot interaction (HRI) skills for expressive robot gestures, video-guided gesture imitation in MuJoCo, and social robotics workflows.": "提供人机交互技能，支持机器人姿态表达、在 MuJoCo 中跟随视频模仿动作，以及社交机器人工作流。",
+    "Robotics Hardware Design": "机器人硬件设计",
+    "Design, verify, and build 3D-printable robot tools, fixtures, scenes, and articulated desktop robots in MuJoCo with fail-early checks and hobbyist build packs.": "在 MuJoCo 中设计、验证和构建可供 3D 打印的机器人工具、夹具、场景和多关节桌面机器人。支持早期错误检查，并提供爱好者制作套件。",
+    "Scientific Literature": "科学文献",
+    "Search, synthesize, and review scientific literature, clinical trials, and preprints.": "检索、汇总和评阅科学文献、临床试验和预印本。",
+    "Science Overview": "科研工具概览",
+    "Antigravity for science highlights, and an overview of the main science plugins.": "介绍 Antigravity 的科研特色功能和主要科研插件。",
+    "Genomics": "基因组学",
+    "AlphaGenome and major genetics databases to analyze DNA variants, gene regulation, and links between genes and disease.": "通过 AlphaGenome 和主要遗传学数据库分析 DNA 变异、基因调控及基因与疾病的关联。",
+    "Structural Biology": "结构生物学",
+    "Tools to analyze protein sequence, structure, function, interactions, and pathways.": "分析蛋白质序列、结构、功能、相互作用和通路的工具。",
+    "Chemistry": "化学",
+    "Tools to work with molecules, their properties, and the data associated with them.": "处理分子、分子性质和相关数据的工具。",
+    "Mass Spectrometry": "质谱分析",
+    "Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment annotation.": "串联质谱（MS/MS）分析工具集，支持谱图预处理、GNPS 和 MoNA 谱库检索、SIRIUS 分子式预测，以及 MetFrag 和 MAGMa 碎片标注。",
+    "Connect Antigravity to your Notion workspace with the Notion MCP server, plus skills for research, documentation, meeting prep, specs, trackers, and project updates.": "通过 Notion MCP 服务器连接 Notion 工作区，使用调研、文档编写、会议准备、规格说明、进度跟踪和项目更新技能。",
+    "The product development system for teams and agents. Manage issues, projects, and documents across your Linear workspace from Antigravity.": "面向团队与智能体的产品开发系统。在 Antigravity 中管理 Linear 工作区的议题、项目和文档。",
+    "Teamwork Graph CLI is Atlassian's agent-first interface to your entire work context: Jira issues, Confluence pages, Bitbucket PRs, along with your connected third-party data sources. Purpose-built for coding agents like Antigravity (terminal or desktop), and powered by Atlassian's context graph. Try: \"draft a Jira issue from this PR and link it to the epic.\" Run /twg-setup after install to connect Atlassian Teamwork Graph CLI to Antigravity.": "Teamwork Graph CLI 是 Atlassian 为智能体提供的统一工作入口，涵盖 Jira 事项、Confluence 页面、Bitbucket 拉取请求和已连接的第三方数据源。它基于 Atlassian 上下文图谱，适用于 Antigravity 等终端或桌面编程智能体。可以试试“根据此拉取请求起草 Jira 事项，并关联到史诗任务”。安装后运行 /twg-setup 将其连接到 Antigravity。",
+    "Connect Antigravity to Dropbox to search, inspect, summarize, share, collect uploads, organize folders, and clean up files with confirmation for write actions.": "连接 Dropbox，搜索、查看、汇总和分享文件，收集上传内容、整理文件夹和清理文件。写入前会请求确认。",
+    "Connect Antigravity to your ClickUp workspace — manage tasks, track time, and collaborate with your team without switching context.": "连接 ClickUp 工作区，直接管理任务、跟踪工时并与团队协作。",
+    "The AI notepad for meetings. Connect to your meeting history and use your conversation context to get things done.": "AI 会议笔记工具。连接历史会议记录，结合对话内容完成工作。",
+    "Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server.": "通过同一个 MCP 服务器使用平台技能和 Cloudflare API，借助 Cloudflare Workers、存储和 AI 服务构建、部署和管理应用。",
+    "Build and deploy web apps and AI agents on Vercel with skills for Next.js, AI SDK, and cloud services, plus the official Vercel MCP server.": "使用 Next.js、AI SDK、云服务技能和官方 Vercel MCP 服务器，在 Vercel 上构建和部署网页应用与 AI 智能体。",
+    "Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.": "在 Netlify 上构建和部署应用。支持函数、边缘函数、对象存储、数据库、身份管理、表单、图片 CDN、缓存、AI 网关和官方 Netlify MCP 服务器。",
+    "Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.": "使用 Railway 的智能体技能和托管 MCP 服务器，在 Antigravity 中部署、配置和监控 Railway 上的应用、数据库与基础设施，并排查故障。",
+    "Build, publish, and manage WordPress.com and Jetpack-connected sites. Draft posts, edit blocks, check traffic stats, moderate comments, and manage plugins.": "创建、发布和管理 WordPress.com 网站及已连接 Jetpack 的网站。可起草文章、编辑区块、查看流量统计、审核评论和管理插件。",
+    "Build Wix apps and headless sites, and manage Wix stores, bookings, CMS and more, with Wix CLI skills and the official Wix MCP server.": "使用 Wix CLI 技能和官方 Wix MCP 服务器构建 Wix 应用和无头网站，管理商店、预约、内容管理系统等。",
+    "Official Supabase plugin for Antigravity with Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.": "Supabase 官方插件，提供 Supabase 技能与 MCP 连接，支持项目管理、数据库操作、身份验证、存储和 Postgres 最佳实践。",
+    "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.": "查询最新文档。直接从源代码仓库获取指定版本的文档和代码示例，供编程智能体参考。",
+    "Make your coding agent a better engineer": "提升编程智能体的软件工程能力",
+    "Unity's official plugin for Antigravity, with curated skills for game development, monetization, and performance optimization.": "Unity 官方插件，提供游戏开发、商业化和性能优化精选技能。",
+    "CodeRabbit is the governance and control layer for agentic software development helping developers trust AI written code.": "CodeRabbit 为智能体软件开发提供治理和管控，帮助开发者评估 AI 编写的代码是否可靠。",
+    "Give your agent a real browser: navigate, click, type, screenshot, and extract data from any site, locally or on Browserbase cloud browsers.": "让智能体在本地或 Browserbase 云端使用真实浏览器，浏览网站、点击、输入、截图和提取数据。",
+    "Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.": "在超过一万款应用中自动执行工作流。可为 YouTube、Instagram、Gmail、Facebook 主页、LinkedIn、Slack 和 Pinterest 执行单次操作或创建自动化。",
+    "Accept payments and grow your business. Stripe's official MCP server enables AI agents to manage customers, products, prices, payment links, invoices, subscriptions, and refunds, as well as search Stripe documentation.": "通过 Stripe 官方 MCP 服务器收款并拓展业务。智能体可管理客户、产品、价格、支付链接、发票、订阅和退款，并检索 Stripe 文档。",
+    "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.": "利用 Semrush 实时数据开展 SEO 工作，包括关键词研究、网站审计、反向链接、竞争对手、流量和市场分析，以及付费点击广告和 AI 品牌可见度分析。",
+    "Search and read your Wispr Flow meeting notes, transcripts, scratchpad notes, and calendar events. Read-only access to your own account.": "搜索和阅读 Wispr Flow 会议笔记、转写稿、随手记和日历事件。仅可只读访问你自己的账户。",
+    "Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration. On CLI v1.27.0+, the skills tag CLI requests with loaded skill names in the User-Agent, sent to your Databricks workspace or account and, for some auth types, the token provider. Opt out with DATABRICKS_CLI_DISABLE_TELEMETRY=1.": "提供 Databricks CLI、Apps、Lakebase、模型服务、Lakeflow Jobs、Spark 声明式管道、声明式自动化包（DAB）和从传统架构迁移至无服务器架构的技能。自 CLI v1.27.0 起，CLI 请求的 User-Agent 会包含已加载的技能名称，并发送到你的 Databricks 工作区或账户。部分认证方式还会将其发送给令牌提供方。可设置 DATABRICKS_CLI_DISABLE_TELEMETRY=1 退出。",
+    "Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deals, log calls, plan follow-ups, and email customers.": "在 Antigravity 中管理 Bigin CRM，查看销售管道、查找联系人和交易、记录通话、安排跟进并给客户发邮件。",
+    "Explore other marketplace plugins": "探索市场中的其他插件",
+    "Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates.": "通过 Obsidian CLI 使用本地知识库，支持 Markdown、Bases、Canvas、同步、发布、网页提取和模板。",
+    "Bring Claude, GPT, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.": "在 Antigravity 中使用 Claude、GPT、Kimi 等模型。可让多个模型互相点评，也可单独征求另一个模型的意见。仅限美国和加拿大。",
+    "Generate and edit 3D models from text or images, including texturing, segmentation, rigging and animation, for games, apps and 3D printing with the Tripo API.": "通过 Tripo API 根据文字或图片生成和编辑三维模型，支持贴图、分割、骨骼绑定及动画，适用于游戏、应用和 3D 打印。",
+    "Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.": "通过实例的 MCP 服务器构建、测试和管理 n8n 工作流及智能体，使用官方技能配置节点、管理凭据和调试。",
+    "Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad platforms, GA4 and Search Console. It never changes your accounts.": "以只读方式分析营销数据，汇总广告平台、GA4 和 Search Console 的花费、转化、单次获客成本和广告支出回报率。不会更改账户。",
+    "Review pull requests, triage issues, debug GitHub Actions runs, and call the GitHub API from your AI tools. Sets up the official gh CLI for you.": "审查拉取请求、处理议题、调试 GitHub Actions 运行记录，并通过 AI 工具调用 GitHub API。可为你配置官方 gh 命令行工具。"
 }));
     const lowerMap = new Map();
     for (const [k, v] of map.entries()) lowerMap.set(k.toLowerCase(), v);
@@ -5857,8 +5938,30 @@ function translateShortcutAction(action) {
         return action;
     }
 
+    function modelEffortLabel(label) {
+        return label.replace(/^(Gemini .+?|Claude .+?|GPT-.*?) (Extra High|High|Medium|Low)$/i,
+            (_, model, level) => model + ' ' + (lowerMap.get(level.toLowerCase()) || level));
+    }
+
+    function getHubLabel(value) {
+        let m = value.match(/^Context window (\d+(?:\.\d+)?%) full$/i)
+            || value.match(/^(\d+(?:\.\d+)?%) of the context window used$/i);
+        if (m) return '上下文窗口已用 ' + m[1];
+        m = value.match(/^(\d+(?:\.\d+)?%) used$/i);
+        if (m) return '已用 ' + m[1];
+        m = value.match(/^([\d,.]+[KM]?) of ([\d,.]+[KM]?) tokens?$/i);
+        if (m) return '已用 ' + m[1] + ' / ' + m[2] + ' Token';
+        m = value.match(/^Plugins environment: (.+)$/i);
+        if (m) return '插件环境：' + (m[1] === 'This computer' ? '这台电脑' : m[1]);
+        m = value.match(/^(General|Appearance|Voice|Keyboard Shortcuts|Notifications|Models|Usage|Permissions|Browser|Environments) settings loaded$/i);
+        if (m) return '已加载' + (lowerMap.get(m[1].toLowerCase()) || m[1]) + '设置';
+        return null;
+    }
+
     function getDynamicProductUiTranslation(value) {
         const normalized = norm(value);
+        const hubLabel = getHubLabel(normalized);
+        if (hubLabel) return hubLabel;
         let match = normalized.match(/^When toggled on,\s+(.+?)\s+collects usage data to help Google enhance performance and features\.$/i);
         if (match) return "启用后，" + match[1] + " 会收集使用数据，以帮助 Google 改进性能和功能";
 
@@ -6130,10 +6233,10 @@ function translateShortcutAction(action) {
         if (match) return "选择项目，当前: " + match[1];
 
         match = normalized.match(/^Select model,\s*current:\s*(.+)$/i);
-        if (match) return "选择模型，当前: " + match[1];
+        if (match) return "当前模型：" + modelEffortLabel(match[1]);
 
         match = normalized.match(/^Agent permissions preset selector,\s*current:\s*(.+)$/i);
-        if (match) return "智能体权限预设选择器，当前: " + match[1];
+        if (match) return "当前智能体权限预设：" + (map.get(match[1]) || match[1]);
         // --- __MP_DYNAMIC_RULES__ conversation, queued messages, turn labels ---
         match = normalized.match(/^Load older messages, showing (\d+) of (\d+)$/i);
         if (match) return "加载更早的消息，显示 " + match[2] + " 条中的 " + match[1] + " 条";
@@ -8028,9 +8131,17 @@ function translateShortcutAction(action) {
         return null;
     }
 
+    function translateDeviceLabel(node) {
+        const label = node.getAttribute('aria-label');
+        if (label && /, (Offline|This computer)$/.test(label)) {
+            node.setAttribute('aria-label', label.replace(/, (Offline|This computer)$/, (_, state) => '，' + map.get(state)));
+        }
+    }
+
     function translateElementAttributes(node) {
         if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
         const blockedState = getElementBlockedState(node);
+        if (!blockedState && (node.tagName === 'BUTTON' || node.getAttribute('role') === 'button')) translateDeviceLabel(node);
         if (blockedState === 2) {
             const tag = node.tagName ? node.tagName.toUpperCase() : '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SVG') {
@@ -8216,6 +8327,7 @@ function translateShortcutAction(action) {
                 if (blockedState === 2) return;
 
                 const isFoldButtonContainer = tag === 'BUTTON' || node.getAttribute?.('role') === 'button';
+                if (isFoldButtonContainer && !blockedState) translateDeviceLabel(node);
                 if (blockedState === 0 || isFoldButtonContainer) {
                     if (translateSpecialContainers(node) === 'skip_children') return;
                     translateCombinedTextChildren(node);
@@ -8312,6 +8424,28 @@ function translateShortcutAction(action) {
                 }
                 const valNorm = norm(newVal);
                 if (!valNorm) return;
+
+                // Keep plan names ("Free") and ordinary create actions ("New") intact.
+                if (valNorm === 'Free' && parentEl.closest('dt, [role="term"]')) {
+                    const list = parentEl.closest('dl, [role="list"]');
+                    if (list && /Instructions (?:and|&) tools|指令和工具/i.test(list.textContent)) {
+                        replaceTextNode(node, '剩余空间');
+                        return;
+                    }
+                }
+                if (/^new$/i.test(valNorm) && parentEl.closest('[role="menuitem"],[role="menuitemradio"]')
+                    && /Gemini|Claude|GPT/.test(parentEl.closest('[role^="menuitem"]').textContent)) {
+                    replaceTextNode(node, '新上线');
+                    return;
+                }
+                if (/Offline$/.test(valNorm) && parentEl.closest('button,[role="button"],h3,[role="heading"]')) {
+                    const offline = originalVal.replace(/([·•,]\s*)Offline(\s*)$/, '$1离线$2');
+                    if (offline !== originalVal) { replaceTextNode(node, offline); return; }
+                }
+                if (/^(Gemini |Claude |GPT-)/.test(valNorm) && parentEl.closest('[role^="menuitem"],[role="option"]')) {
+                    const model = modelEffortLabel(valNorm);
+                    if (model !== valNorm) { replaceTextNode(node, model); return; }
+                }
 
                 if (!/[a-zA-Z]/.test(valNorm)) {
                     let dynNonAlpha = null;
